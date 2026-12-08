@@ -15,7 +15,8 @@
                     <label for="avatar" class="avatar-label">
                         <img id="avatar-preview" src="./istockphoto-1495088043-612x612.jpg" alt="">
                     </label>
-                    <input id="avatar" type="file" accept="image/*">
+                    <input type="file" id="avatar" accept="image/*" />
+                    <img id="preview" alt="Aperçu de l'image" style="max-width: 300px; display: none;" />
                 </div>
 
                 <fieldset class="fieldset-txt">
@@ -44,8 +45,9 @@
                 <p id="score-egalite"><span class="egalName">Egalité</span><span class="nombre-egal">0</span></p>
                 <p id="score-robot"><span class="robotName">Robot</span><span class="nombre-robot">0</span></p>
             </div>
-            <div class=rase-retour">
+            <div class="phrase-retour">
                 <p class="phrase-score"></p>
+                <button class="btn-refresh">Relancer</button>
             </div>
         </section>
     </main>

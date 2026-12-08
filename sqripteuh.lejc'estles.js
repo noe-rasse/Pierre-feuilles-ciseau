@@ -2,10 +2,10 @@ const inputName = document.querySelector("#name");
 const form = document.querySelector("form");
 
 if (inputName && form) {
-  form.addEventListener("submit", (event) => {
-    event.preventDefault(); 
-    localStorage.setItem("playerName", inputName.value);
-  });
+    form.addEventListener("submit", (event) => {
+        event.preventDefault(); 
+        localStorage.setItem("playerName", inputName.value);
+    });
 }
 
 const playerName = localStorage.getItem("playerName");
@@ -51,5 +51,46 @@ const active = document.querySelector(".pfc-parent")
 const btn = document.querySelector(".btn-send")
 btn.addEventListener('click', (event) => {
     hidden.style.display = "none" 
-    active.style.display = "block"
+    active.style.display = "flex"
 });
+
+let round = 1;
+const maxPoints = 10;
+
+const jouerOriginal = jouer;
+jouer = function (joueur) {
+    if (scoreJoueur >= maxPoints || scoreIa >= maxPoints) return;
+
+    jouerOriginal(joueur);
+  
+    const phrase = document.querySelector(".phrase-score");
+    if (scoreJoueur >= maxPoints) {
+        phrase.textContent = `Partie terminée en ${round} rounds ! Tu as gagné !`;
+    } else if (scoreIa >= maxPoints) {
+        phrase.textContent = `Partie terminée en ${round} rounds ! L'IA a gagné !`;
+    } else {
+        phrase.textContent = `Round ${round} — ` + phrase.textContent;
+        round++;
+    }
+};
+
+const btnRefresh = document.querySelector(".btn-refresh")
+const var1 = document.querySelector(".nombre-joueur")
+const var2 = document.querySelector(".nombre-robot")
+const var3 = document.querySelector(".nombre-egal")
+
+
+btnRefresh.addEventListener('click', () => {
+    hidden.style.display = "none" 
+    active.style.display = "flex"
+    compteurZero();
+});
+
+function compteurZero() {
+    scoreEgal = 0;
+    scoreIa = 0;
+    scoreJoueur = 0;
+    var1.textContent = scoreJoueur;
+    var2.textContent = scoreIa;
+    var3.textContent = scoreEgal;
+}
